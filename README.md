@@ -96,6 +96,7 @@ This is a deliberately CPU-heavy test that also includes Node.js's per-call over
 4. **Method functions must live in `route.go`.** Sibling files (like `respond.go`) can hold helpers, but a `GET` declared there is not registered.
 5. **Go reads env vars at runtime.** `next.config` env inlining doesn't apply; set `WEBHOOK_SECRET` in the process environment.
 6. **Builds target the build machine.** CGO is disabled and cross-compilation isn't supported, so build on the same OS and CPU architecture you deploy to (for example, build inside your Linux Docker image, not on a Mac).
+7. **Missing Go fails quietly at startup, then loudly per request.** Without Go on `PATH`, `next dev` still starts and only warns `Could not map next/go ... spawn go ENOENT`. Every Go route then returns `500` and Turbopack writes a panic log saying `Go not found on PATH`, while `route.ts` routes keep working. Install Go 1.24+ (`brew install go` on macOS), check with `go version`, and restart `next dev`.
 
 ## Not supported yet
 

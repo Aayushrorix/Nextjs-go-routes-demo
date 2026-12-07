@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   experimental: {
     goRoutes: true,
   },
+  agentRules: false
 }
 
 export default nextConfig
